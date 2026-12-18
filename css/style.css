@@ -526,6 +526,7 @@ a:hover {
 .work-row:last-child {
   border-bottom: none;
 }
+.track-group:not(.is-expanded) .work-row:nth-child(n+4),
 .work-row.is-collapsed {
   display: none;
 }
@@ -836,7 +837,10 @@ a:hover {
 /* ============================================================
    Responsive (Compact Mobile Layout)
    ============================================================ */
-@media (max-width: 720px) {
+@media (max-width: 768px) {
+  #research:not(.has-user-filter) .track-group:not([data-track="gentrans"]) {
+    display: none;
+  }
   html {
     scroll-padding-top: 52px;
   }
