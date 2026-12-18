@@ -302,6 +302,14 @@ a:hover {
   gap: 16px;
 }
 
+.text-tab,
+.filter-btn,
+.toggle-more-btn,
+.lightbox-close {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .text-tab {
   cursor: pointer;
   border: none;

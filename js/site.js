@@ -1,34 +1,47 @@
 (function () {
   'use strict';
 
+  function toArray(list) {
+    return Array.prototype.slice.call(list || []);
+  }
+
+  function setClass(el, cls, active) {
+    if (!el || !el.classList) return;
+    if (active) {
+      el.classList.add(cls);
+    } else {
+      el.classList.remove(cls);
+    }
+  }
+
   /* 1. Research Direction Filter */
-  const trackGroups = Array.from(document.querySelectorAll('.track-group'));
-  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var trackGroups = toArray(document.querySelectorAll('.track-group'));
+  var filterBtns = toArray(document.querySelectorAll('.filter-btn'));
 
   filterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      const track = btn.dataset.filter || 'all';
+      var track = btn.getAttribute('data-filter') || 'all';
       filterBtns.forEach(function (b) {
-        b.classList.toggle('active', b === btn);
+        setClass(b, 'active', b === btn);
       });
       trackGroups.forEach(function (group) {
-        const visible = track === 'all' || group.dataset.track === track;
-        group.classList.toggle('is-hidden', !visible);
+        var visible = track === 'all' || group.getAttribute('data-track') === track;
+        setClass(group, 'is-hidden', !visible);
       });
     });
   });
 
   /* 2. Per-Track Max 3 Works Collapse / Expand */
-  const MAX_WORKS_PER_TRACK = 3;
+  var MAX_WORKS_PER_TRACK = 3;
 
   trackGroups.forEach(function (group) {
-    const rows = Array.from(group.querySelectorAll('.work-row'));
+    var rows = toArray(group.querySelectorAll('.work-row'));
     if (rows.length <= MAX_WORKS_PER_TRACK) return;
 
-    let expanded = false;
-    const toggleWrap = document.createElement('div');
+    var expanded = false;
+    var toggleWrap = document.createElement('div');
     toggleWrap.className = 'track-toggle-wrap';
-    const toggleBtn = document.createElement('button');
+    var toggleBtn = document.createElement('button');
     toggleBtn.type = 'button';
     toggleBtn.className = 'toggle-more-btn';
     toggleWrap.appendChild(toggleBtn);
@@ -36,7 +49,7 @@
 
     function renderTrackWorks() {
       rows.forEach(function (row, idx) {
-        row.classList.toggle('is-collapsed', !expanded && idx >= MAX_WORKS_PER_TRACK);
+        setClass(row, 'is-collapsed', !expanded && idx >= MAX_WORKS_PER_TRACK);
       });
       toggleBtn.textContent = expanded
         ? 'Show less'
@@ -52,16 +65,16 @@
   });
 
   /* 3. News Filter (Scrollable Container) */
-  const newsItems = Array.from(document.querySelectorAll('#newsList .news-item'));
-  const newsTabs = Array.from(document.querySelectorAll('.text-tab'));
-  const newsScroll = document.getElementById('newsScroll');
-  let currentNewsFilter = 'all';
+  var newsItems = toArray(document.querySelectorAll('#newsList .news-item'));
+  var newsTabs = toArray(document.querySelectorAll('.text-tab'));
+  var newsScroll = document.getElementById('newsScroll');
+  var currentNewsFilter = 'all';
 
   function renderNews() {
     newsItems.forEach(function (item) {
-      const matchesFilter =
-        currentNewsFilter === 'all' || item.dataset.newsType === currentNewsFilter;
-      item.classList.toggle('is-filtered-out', !matchesFilter);
+      var matchesFilter =
+        currentNewsFilter === 'all' || item.getAttribute('data-news-type') === currentNewsFilter;
+      setClass(item, 'is-filtered-out', !matchesFilter);
     });
     if (newsScroll) {
       newsScroll.scrollTop = 0;
@@ -70,9 +83,9 @@
 
   newsTabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      currentNewsFilter = tab.dataset.newsFilter || 'all';
+      currentNewsFilter = tab.getAttribute('data-news-filter') || 'all';
       newsTabs.forEach(function (t) {
-        t.classList.toggle('active', t === tab);
+        setClass(t, 'active', t === tab);
       });
       renderNews();
     });
@@ -81,10 +94,10 @@
   renderNews();
 
   /* 4. Figure Lightbox */
-  const lightbox = document.getElementById('figureLightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxCaption = document.getElementById('lightboxCaption');
-  const lightboxClose = document.getElementById('lightboxClose');
+  var lightbox = document.getElementById('figureLightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxCaption = document.getElementById('lightboxCaption');
+  var lightboxClose = document.getElementById('lightboxClose');
 
   function openLightbox(src, caption) {
     if (!lightbox || !lightboxImg) return;
@@ -101,9 +114,9 @@
     document.body.style.overflow = '';
   }
 
-  document.querySelectorAll('[data-lightbox]').forEach(function (el) {
+  toArray(document.querySelectorAll('[data-lightbox]')).forEach(function (el) {
     el.addEventListener('click', function () {
-      openLightbox(el.dataset.lightbox, el.dataset.caption);
+      openLightbox(el.getAttribute('data-lightbox'), el.getAttribute('data-caption'));
     });
   });
 
@@ -122,31 +135,35 @@
   });
 
   /* 5. Active Nav Link on Scroll */
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-  const observedSections = navLinks
-    .map(function (link) {
-      const id = link.getAttribute('href');
-      return id && id.startsWith('#') ? document.querySelector(id) : null;
-    })
-    .filter(Boolean);
+  try {
+    var navLinks = toArray(document.querySelectorAll('.nav-links a'));
+    var observedSections = navLinks
+      .map(function (link) {
+        var id = link.getAttribute('href');
+        return id && id.charAt(0) === '#' ? document.querySelector(id) : null;
+      })
+      .filter(Boolean);
 
-  if ('IntersectionObserver' in window && observedSections.length > 0) {
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            const id = '#' + entry.target.id;
-            navLinks.forEach(function (link) {
-              link.classList.toggle('active', link.getAttribute('href') === id);
-            });
-          }
-        });
-      },
-      { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
-    );
+    if ('IntersectionObserver' in window && observedSections.length > 0) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = '#' + entry.target.id;
+              navLinks.forEach(function (link) {
+                setClass(link, 'active', link.getAttribute('href') === id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+      );
 
-    observedSections.forEach(function (sec) {
-      observer.observe(sec);
-    });
+      observedSections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+    }
+  } catch (err) {
+    // Gracefully skip scroll spy on unsupported WebViews
   }
 })();
