@@ -834,58 +834,254 @@ a:hover {
 }
 
 /* ============================================================
-   Responsive
+   Responsive (Compact Mobile Layout)
    ============================================================ */
 @media (max-width: 720px) {
-  body {
-    font-size: 15.5px;
+  html {
+    scroll-padding-top: 52px;
   }
-  .page-shell {
-    padding: 26px 16px 48px;
+  body {
+    font-size: 13.5px;
+    line-height: 1.55;
   }
   .nav-inner {
-    padding: 0 16px;
+    height: 46px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .nav-brand {
+    font-size: 14.5px;
   }
   .nav-links {
-    gap: 14px;
+    gap: 12px;
   }
+  .nav-links a {
+    font-size: 12.5px;
+  }
+  .page-shell {
+    padding: 16px 14px 32px;
+  }
+  .section {
+    margin-top: 22px;
+    padding-top: 16px;
+  }
+  .section-head {
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .section-title {
+    font-size: 17px;
+  }
+  .section-title-sub {
+    font-size: 12px;
+    margin-left: 4px;
+  }
+
+  /* Compact horizontal Profile on mobile */
   .profile {
-    flex-direction: column;
-    text-align: center;
-    gap: 16px;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 14px;
   }
   .profile-avatar {
-    width: 138px;
-    height: 178px;
+    width: 82px;
+    height: 106px;
+    border-radius: 8px;
+  }
+  .profile-info {
+    gap: 4px;
   }
   .profile-name {
-    font-size: 27px;
+    font-size: 20px;
+    margin: 0;
   }
-  .profile-links,
+  .profile-name-cn {
+    font-size: 14.5px;
+    margin-left: 6px;
+  }
+  .profile-meta {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
   .profile-meta-edu {
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 2px 12px;
+  }
+  .profile-location svg {
+    width: 12.5px;
+    height: 12.5px;
+  }
+  .profile-links {
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 3px;
+    font-size: 12.5px;
+  }
+  .profile-link svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Compact About & Hiring */
+  .bio-text {
+    font-size: 13px;
+    line-height: 1.58;
+    margin-bottom: 8px;
+  }
+  .hiring-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .hiring-box p + p {
+    margin-top: 4px;
+  }
+
+  /* Compact News Scrollbox */
+  .text-tabs {
+    gap: 12px;
+  }
+  .text-tab {
+    font-size: 12.5px;
+  }
+  .news-scroll {
+    max-height: 195px;
+    padding-right: 6px;
+  }
+  .news-item {
+    flex-direction: row;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .news-date {
+    font-size: 11.5px;
+    min-width: 52px;
+  }
+
+  /* Compact Experience */
+  .exp-item {
+    flex-direction: column;
+    gap: 1px;
+    padding: 5px 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .exp-period {
+    width: auto;
+    font-size: 11.5px;
+  }
+
+  /* Compact Research & Horizontal Work Rows */
+  .works-legend {
+    font-size: 11.5px;
+  }
+  .works-toolbar {
+    margin-bottom: 12px;
+  }
+  .filter-pills {
+    gap: 6px;
+  }
+  .filter-btn {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+  .track-group {
+    margin-bottom: 20px;
+  }
+  .track-head {
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+  }
+  .track-title {
+    font-size: 14.5px;
+  }
+  .track-title-cn {
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  .track-period {
+    font-size: 11.5px;
   }
   .work-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 2px;
   }
   .work-thumb {
-    width: 100%;
-    height: 185px;
+    width: 104px;
+    height: 64px;
+    border-radius: 5px;
   }
   .work-thumb img {
     height: 100%;
   }
-  .exp-item {
-    flex-direction: column;
-    gap: 2px;
+  .work-title {
+    font-size: 13.5px;
+    line-height: 1.35;
+    margin-bottom: 3px;
   }
-  .exp-period {
-    width: auto;
+  .work-authors {
+    font-size: 11.8px;
+    line-height: 1.38;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
-  .news-item {
-    flex-direction: column;
-    gap: 2px;
+  .work-meta-row {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .work-link {
+    font-size: 12px;
+  }
+  .demo-star svg {
+    width: 12.5px;
+    height: 12.5px;
+  }
+  .toggle-more-btn {
+    font-size: 12.5px;
+  }
+
+  /* Compact Students & Interns Scrollbox */
+  .table-wrap {
+    max-height: 192px;
+    padding-right: 4px;
+  }
+  .intern-table {
+    font-size: 12.5px;
+    min-width: 520px;
+  }
+  .intern-table th {
+    font-size: 11.5px;
+    padding: 6px 10px 6px 0;
+  }
+  .intern-table td {
+    padding: 6px 10px 6px 0;
+  }
+  .intern-duration {
+    font-size: 11.5px;
+  }
+
+  /* Compact Academic Services & Footer */
+  .service-list {
+    gap: 5px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .site-footer {
+    margin-top: 26px;
+    padding-top: 16px;
+    font-size: 12px;
+  }
+  .visitor-map {
+    max-width: min(300px, 100%);
+    margin-bottom: 10px;
   }
 }

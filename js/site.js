@@ -18,18 +18,26 @@
   var trackGroups = toArray(document.querySelectorAll('.track-group'));
   var filterBtns = toArray(document.querySelectorAll('.filter-btn'));
 
+  function applyTrackFilter(track) {
+    filterBtns.forEach(function (b) {
+      setClass(b, 'active', (b.getAttribute('data-filter') || 'all') === track);
+    });
+    trackGroups.forEach(function (group) {
+      var visible = track === 'all' || group.getAttribute('data-track') === track;
+      setClass(group, 'is-hidden', !visible);
+    });
+  }
+
   filterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var track = btn.getAttribute('data-filter') || 'all';
-      filterBtns.forEach(function (b) {
-        setClass(b, 'active', b === btn);
-      });
-      trackGroups.forEach(function (group) {
-        var visible = track === 'all' || group.getAttribute('data-track') === track;
-        setClass(group, 'is-hidden', !visible);
-      });
+      applyTrackFilter(btn.getAttribute('data-filter') || 'all');
     });
   });
+
+  // On compact mobile screens, default to the first flagship direction so the full page stays concise
+  if (window.matchMedia && window.matchMedia('(max-width: 720px)').matches) {
+    applyTrackFilter('gentrans');
+  }
 
   /* 2. Per-Track Max 3 Works Collapse / Expand */
   var MAX_WORKS_PER_TRACK = 3;
